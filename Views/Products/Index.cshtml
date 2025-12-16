@@ -1,0 +1,120 @@
+@model IEnumerable<InventoryManagement.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="container">
+    <div class="page-header fade-in">
+        <h1><i class="bi bi-box-seam me-3"></i>Products</h1>
+        <a asp-action="Create" class="btn btn-primary btn-lg">
+            <i class="bi bi-plus-circle me-2"></i>Add New Product
+        </a>
+    </div>
+
+    <div class="search-container fade-in">
+        <form asp-action="Index" method="get" id="searchForm">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="searchField" class="form-label">
+                        <i class="bi bi-funnel me-2"></i>Search By
+                    </label>
+                    <select name="searchField" id="searchField" class="form-select">
+                        @foreach (var item in ViewBag.SearchFields as SelectList)
+                        {
+                            <option value="@item.Text" selected="@item.Selected">@item.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-8">
+                    <label for="searchValue" class="form-label">
+                        <i class="bi bi-search me-2"></i>Search Value
+                    </label>
+                    <input type="text" name="searchValue" id="searchValue" class="form-control" placeholder="Enter search term..." value="@ViewBag.SearchValue" />
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="modern-table fade-in">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th><i class="bi bi-tag me-2"></i>Name</th>
+                        <th><i class="bi bi-folder me-2"></i>Type</th>
+                        <th><i class="bi bi-box me-2"></i>Amount</th>
+                        <th><i class="bi bi-palette me-2"></i>Color</th>
+                        <th class="text-center"><i class="bi bi-gear me-2"></i>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.Name</td>
+                            <td><span class="badge bg-primary">@item.Type</span></td>
+                            <td><span class="badge bg-info text-dark">@item.Amount</span></td>
+                            <td>
+                                <span class="badge" style="background-color: @item.Color; color: white;">
+                                    @item.Color
+                                </span>
+                            </td>
+                            <td>
+                                <div class="action-buttons justify-content-center">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">
+                                        <i class="bi bi-eye me-1"></i>Details
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil me-1"></i>Edit
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash me-1"></i>Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state fade-in">
+            <i class="bi bi-inbox"></i>
+            <h3>No Products Found</h3>
+            <p class="mb-4">Start by adding your first product to the inventory.</p>
+            <a asp-action="Create" class="btn btn-primary btn-lg">
+                <i class="bi bi-plus-circle me-2"></i>Add Your First Product
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        let searchTimeout;
+        const searchInput = document.getElementById('searchValue');
+        const searchField = document.getElementById('searchField');
+        const searchForm = document.getElementById('searchForm');
+
+        function performSearch() {
+            searchForm.submit();
+        }
+
+        // Live search on input with debounce
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(performSearch, 300);
+        });
+
+        // Also trigger search when dropdown changes
+        searchField.addEventListener('change', function() {
+            if (searchInput.value.trim() !== '') {
+                performSearch();
+            }
+        });
+    </script>
+}

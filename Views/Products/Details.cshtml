@@ -1,0 +1,76 @@
+@model InventoryManagement.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="container">
+    <div class="page-header fade-in">
+        <h1><i class="bi bi-info-circle me-3"></i>Product Details</h1>
+        <div class="action-buttons">
+            <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">
+                <i class="bi bi-pencil me-2"></i>Edit
+            </a>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left me-2"></i>Back to List
+            </a>
+        </div>
+    </div>
+
+    <div class="row justify-content-center fade-in">
+        <div class="col-lg-8">
+            <div class="details-list">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <dt><i class="bi bi-hash me-2"></i>Product ID</dt>
+                        <dd><span class="badge bg-secondary">@Model.Id</span></dd>
+                    </div>
+
+                    <div class="col-md-6">
+                        <dt><i class="bi bi-tag me-2"></i>Product Name</dt>
+                        <dd class="fw-bold fs-5 text-primary">@Model.Name</dd>
+                    </div>
+
+                    <div class="col-md-6">
+                        <dt><i class="bi bi-folder me-2"></i>Product Type</dt>
+                        <dd><span class="badge bg-primary fs-6">@Model.Type</span></dd>
+                    </div>
+
+                    <div class="col-md-6">
+                        <dt><i class="bi bi-box me-2"></i>Amount in Stock</dt>
+                        <dd><span class="badge bg-info text-dark fs-6">@Model.Amount units</span></dd>
+                    </div>
+
+                    <div class="col-md-6">
+                        <dt><i class="bi bi-palette me-2"></i>Color</dt>
+                        <dd>
+                            <span class="badge fs-6" style="background-color: @Model.Color; color: white; padding: 0.5rem 1rem;">
+                                @Model.Color
+                            </span>
+                        </dd>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.ImagePath))
+                    {
+                        <div class="col-12">
+                            <dt><i class="bi bi-image me-2"></i>Product Image</dt>
+                            <dd>
+                                <div class="mt-2 p-3 bg-light rounded">
+                                    <img src="@Model.ImagePath" alt="@Model.Name" class="img-fluid rounded shadow-sm" style="max-width: 100%; max-height: 400px;" />
+                                </div>
+                            </dd>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <div class="col-12">
+                            <dt><i class="bi bi-card-text me-2"></i>Description</dt>
+                            <dd class="fs-6">@Model.Description</dd>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,228 @@
+@{
+    ViewData["Title"] = "Database Viewer";
+    var products = ViewBag.Products as List<InventoryManagement.Models.Product>;
+    var productTypes = ViewBag.ProductTypes as List<InventoryManagement.Models.ProductType>;
+    var customers = ViewBag.Customers as List<InventoryManagement.Models.Customer>;
+    var orders = ViewBag.Orders as List<InventoryManagement.Models.Order>;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 100%;
+            background: white;
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+
+        h1 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: normal;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .table-section {
+            margin-bottom: 40px;
+        }
+
+        .table-header {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            background: #e0e0e0;
+            padding: 8px;
+            border: 1px solid #999;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            border: 1px solid #999;
+        }
+
+        th, td {
+            border: 1px solid #999;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #f0f0f0;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        td {
+            background: white;
+            font-size: 12px;
+        }
+
+        tr:hover td {
+            background: #f9f9f9;
+        }
+
+        .null-value {
+            color: #999;
+            font-style: italic;
+        }
+
+        .row-count {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+            padding-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Database: InventoryManagement.db</h1>
+        <div style="margin-bottom: 20px;">
+            <a href="@Url.Action("AddTestData", "Database")" class="btn btn-primary" style="background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; display: inline-block; font-family: Arial, sans-serif;">
+                + Add More Test Data
+            </a>
+        </div>
+
+        <!-- ProductTypes Table -->
+        <div class="table-section">
+            <div class="table-header">Table: ProductTypes</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>TypeId</th>
+                        <th>TypeName</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (productTypes != null)
+                    {
+                        @foreach (var item in productTypes)
+                        {
+                            <tr>
+                                <td>@item.TypeId</td>
+                                <td>@item.TypeName</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+            <div class="row-count">(@(productTypes?.Count ?? 0) rows)</div>
+        </div>
+
+        <!-- Products Table -->
+        <div class="table-section">
+            <div class="table-header">Table: Products</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Color</th>
+                        <th>ImagePath</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (products != null)
+                    {
+                        @foreach (var item in products)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td>@item.Name</td>
+                                <td>@item.Type</td>
+                                <td>@item.Amount</td>
+                                <td>@item.Color</td>
+                                <td>@if (item.ImagePath != null) { @item.ImagePath } else { <span class='null-value'>NULL</span> }</td>
+                                <td>@if (item.Description != null) { @item.Description } else { <span class='null-value'>NULL</span> }</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+            <div class="row-count">(@(products?.Count ?? 0) rows)</div>
+        </div>
+
+        <!-- Customers Table -->
+        <div class="table-section">
+            <div class="table-header">Table: Customers</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>CustomerID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (customers != null)
+                    {
+                        @foreach (var item in customers)
+                        {
+                            <tr>
+                                <td>@item.CustomerID</td>
+                                <td>@item.Name</td>
+                                <td>@item.Email</td>
+                                <td>@item.Phone</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+            <div class="row-count">(@(customers?.Count ?? 0) rows)</div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="table-section">
+            <div class="table-header">Table: Orders</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>OrderID</th>
+                        <th>Order_type</th>
+                        <th>customerID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (orders != null)
+                    {
+                        @foreach (var item in orders)
+                        {
+                            <tr>
+                                <td>@item.OrderID</td>
+                                <td>@item.Order_type</td>
+                                <td>@item.customerID</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+            <div class="row-count">(@(orders?.Count ?? 0) rows)</div>
+        </div>
+    </div>
+</body>
+</html>
